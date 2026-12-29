@@ -222,6 +222,9 @@ interface AndroidPlaybackPlayer {
 
     fun skipToPrevious(resumePlayback: Boolean = wantsPlayback)
 
+    /** Move to the prior queue entry even when the current track is past the restart threshold. */
+    fun skipToPreviousTrack(resumePlayback: Boolean = wantsPlayback)
+
     fun skipToQueueItem(
         index: Int,
         positionMs: Long = 0L,
