@@ -716,6 +716,7 @@ class MusicService :
                 discoveryFactory = { AndroidMdnsCastDiscovery(this) },
                 localAddresses = ::castNetworkAddresses,
                 appVersion = BuildConfig.APP_VERSION,
+                onRemotePreviousTrack = { serviceScope.launch { player.skipToPrevious() } },
             )
         player =
             ExoPlaybackPlayer(
