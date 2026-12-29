@@ -81,6 +81,7 @@ class JvmCastManager(
     private val streamPort: Int = 57643,
     private val streamRequestTimeoutMs: Long = 15_000L,
     private val streamResolver: () -> StreamResolver? = { GlobalYouTubeRepository.streamResolver },
+    private val onRemotePreviousTrack: () -> Unit = {},
 ) {
     private var mdnsDiscovery: MdnsCastDiscovery? = null
     private val devicesById = linkedMapOf<String, CastDevice>()
@@ -224,7 +225,7 @@ class JvmCastManager(
                             stage = "create_session"
                             val nextSession: CastSession =
                                 when (device.protocol) {
-                                    CastProtocol.FCAST -> FcastSession(scope, receiverAddress, device.port, appVersion)
+                                    CastProtocol.FCAST -> FcastSession(scope, receiverAddress, device.port, appVersion, onRemotePreviousTrack)
                                     CastProtocol.GOOGLE_CAST -> GoogleCastSession(scope, receiverAddress, device.port)
                                     CastProtocol.DLNA, CastProtocol.SONOS -> DlnaSession(scope, requireNotNull(device.endpoint))
                                     CastProtocol.SENDSPIN -> SendspinPlayerSession(scope, device, sendspinCredentials())
