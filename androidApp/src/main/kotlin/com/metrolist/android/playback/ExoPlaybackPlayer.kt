@@ -1828,6 +1828,11 @@ class ExoPlaybackPlayer(
         }
     }
 
+    override fun skipToPreviousTrack(resumePlayback: Boolean) {
+        // Remote previous buttons mean the prior queue entry, not "restart this track".
+        request(queue.previous(), resumePlayback = resumePlayback, backward = true)
+    }
+
     override fun skipToQueueItem(
         index: Int,
         positionMs: Long,
