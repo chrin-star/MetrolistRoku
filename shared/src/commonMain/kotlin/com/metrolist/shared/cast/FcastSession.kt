@@ -69,6 +69,7 @@ internal class FcastSession(
     private val host: String,
     private val port: Int,
     private val appVersion: String,
+    private val onPreviousTrack: () -> Unit = {},
 ) : CastSession {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -441,6 +442,9 @@ internal class FcastSession(
             OPCODE_PING -> {
                 send(OPCODE_PONG)
             }
+
+            // Receiver extension: request the sender's previous queue item.
+            OPCODE_PREVIOUS_TRACK -> onPreviousTrack()
         }
     }
 
@@ -492,5 +496,6 @@ internal class FcastSession(
         const val OPCODE_PLAY_UPDATE = 15
         const val OPCODE_SUBSCRIBE_EVENT = 17
         const val OPCODE_EVENT = 19
+        const val OPCODE_PREVIOUS_TRACK = 20
     }
 }
