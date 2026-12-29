@@ -34,6 +34,7 @@ import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val FCAST_EVENT_MEDIA_ITEM_END = 1
+// Receiver-only control extension used by the Roku receiver for previous-track navigation.
 
 internal fun isCurrentFcastPlaybackUpdate(
     awaitingCurrentMediaUpdate: Boolean,
