@@ -8,4 +8,5 @@ internal fun FcastSession(
     address: InetAddress,
     port: Int,
     appVersion: String,
-): FcastSession = FcastSession(scope, address.hostAddress, port, appVersion)
+    onPreviousTrack: () -> Unit = {},
+): FcastSession = FcastSession(scope, address.hostAddress, port, appVersion, onPreviousTrack)
