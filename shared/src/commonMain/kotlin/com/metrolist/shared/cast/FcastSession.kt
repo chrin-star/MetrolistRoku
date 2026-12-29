@@ -272,6 +272,7 @@ internal class FcastSession(
                         media.artworkUrl?.let { put("thumbnailUrl", it) }
                         // Send the track metadata already held by CastMedia so receivers
                         // can identify the exact lyrics entry without guessing by title.
+                        // Keep these fields optional for older or incomplete media entries.
                         media.artist?.let { put("artist", it) }
                         media.album?.let { put("album", it) }
                         if (media.durationMs > 0L) {
